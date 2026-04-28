@@ -1,0 +1,479 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 20rpx;
+}
+
+/* 顶部导航栏 */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #FF6B35;
+  color: #FFFFFF;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.location .icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.location .address {
+  max-width: 180rpx;
+  font-size: 26rpx;
+}
+
+.location .arrow {
+  font-size: 20rpx;
+  margin-left: 8rpx;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+  margin-right: 20rpx;
+}
+
+.search-box .icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  color: #999999;
+}
+
+.search-box .placeholder {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.action-item {
+  position: relative;
+  padding: 10rpx;
+  margin-left: 10rpx;
+}
+
+.action-item .icon {
+  font-size: 36rpx;
+}
+
+.action-item .badge {
+  position: absolute;
+  top: 5rpx;
+  right: 5rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background-color: #FF4D4F;
+  border-radius: 50%;
+}
+
+/* 轮播图 */
+.banner-section {
+  padding: 20rpx 30rpx;
+}
+
+.banner-swiper {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 分类导航 */
+.category-section {
+  background-color: #FFFFFF;
+  margin: 0 30rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.category-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.category-item:nth-last-child(-n+4) {
+  margin-bottom: 0;
+}
+
+.category-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.category-icon .icon {
+  font-size: 44rpx;
+}
+
+.category-name {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+/* 内容区域 */
+.content {
+  padding: 0 30rpx;
+}
+
+/* 区块 */
+.section {
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.section-desc {
+  font-size: 24rpx;
+  color: #999999;
+  margin-left: 16rpx;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #FF6B35;
+}
+
+/* 商家列表 */
+.restaurant-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.restaurant-card {
+  display: flex;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.restaurant-card:last-child {
+  margin-bottom: 0;
+}
+
+.restaurant-logo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background-color: #F5F5F5;
+}
+
+.restaurant-info {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.restaurant-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.restaurant-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-right: 16rpx;
+}
+
+.restaurant-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.rating {
+  font-size: 26rpx;
+  color: #FAAD14;
+  margin-right: 20rpx;
+}
+
+.sales {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.restaurant-delivery {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.restaurant-delivery text {
+  margin-right: 20rpx;
+}
+
+.restaurant-delivery text:last-child {
+  margin-right: 0;
+}
+
+/* 菜品网格 */
+.dish-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10rpx;
+}
+
+.dish-card {
+  width: calc(50% - 20rpx);
+  margin: 10rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.dish-image {
+  width: 100%;
+  height: 240rpx;
+  background-color: #F5F5F5;
+}
+
+.dish-info {
+  padding: 16rpx;
+}
+
+.dish-name {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.dish-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dish-price {
+  font-size: 30rpx;
+  color: #FF6B35;
+  font-weight: bold;
+}
+
+.dish-score {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 热门菜品横向滚动 */
+.hot-dish-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.hot-dish-list {
+  display: flex;
+  padding-right: 30rpx;
+}
+
+.hot-dish-card {
+  width: 280rpx;
+  margin-right: 20rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.hot-dish-card:last-child {
+  margin-right: 0;
+}
+
+.hot-dish-image {
+  width: 100%;
+  height: 200rpx;
+  background-color: #F5F5F5;
+}
+
+.hot-dish-info {
+  padding: 16rpx;
+}
+
+.hot-dish-name {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.hot-dish-restaurant {
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.hot-dish-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hot-dish-price {
+  font-size: 28rpx;
+  color: #FF6B35;
+  font-weight: bold;
+}
+
+.hot-dish-sales {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+/* 新品菜品 */
+.new-dish-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10rpx;
+}
+
+.new-dish-card {
+  position: relative;
+  width: calc(50% - 20rpx);
+  margin: 10rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.new-badge {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  background: linear-gradient(135deg, #FF6B35, #FF8C5A);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  z-index: 10;
+}
+
+.new-dish-image {
+  width: 100%;
+  height: 220rpx;
+  background-color: #F5F5F5;
+}
+
+.new-dish-info {
+  padding: 16rpx;
+}
+
+.new-dish-name {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.new-dish-price {
+  font-size: 30rpx;
+  color: #FF6B35;
+  font-weight: bold;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-icon {
+  font-size: 60rpx;
+  animation: rotate 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999999;
+  margin-top: 20rpx;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 30rpx;
+}
+
+.empty-image {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
