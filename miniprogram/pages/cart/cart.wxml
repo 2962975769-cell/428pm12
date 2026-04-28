@@ -1,0 +1,79 @@
+<view class="page">
+  <!-- 购物车为空 -->
+  <view wx:if="{{ isEmpty }}" class="empty-cart">
+    <image class="empty-image" src="/assets/images/empty-cart.png" mode="aspectFit"></image>
+    <text class="empty-text">购物车空空如也</text>
+    <text class="empty-desc">快去挑选喜欢的美食吧</text>
+    <button class="btn btn-primary" bindtap="onGoBrowse">去逛逛</button>
+  </view>
+
+  <!-- 购物车内容 -->
+  <view wx:if="{{ !isEmpty }}" class="cart-content">
+    <!-- 商家信息 -->
+    <view wx:if="{{ restaurant }}" class="restaurant-header">
+      <image class="restaurant-logo" src="{{ restaurant.logo || '/assets/icons/restaurant-default.png' }}" mode="aspectFill"></image>
+      <view class="restaurant-info">
+        <text class="restaurant-name">{{ restaurant.name }}</text>
+        <text class="restaurant-delivery">配送费 ¥{{ restaurant.delivery_fee || 0 }}</text>
+      </view>
+    </view>
+
+    <!-- 商品列表 -->
+    <scroll-view class="cart-list" scroll-y>
+      <view class="cart-item" wx:for="{{ cart }}" wx:key="id">
+        <view class="item-checkbox" bindtap="onCheckItem" data-id="{{ item.id }}">
+          <view class="checkbox {{ item.checked !== false ? 'checked' : '' }}">
+            <text wx:if="{{ item.checked !== false }}" class="check-icon">✓</text>
+          </view>
+        </view>
+        
+        <image class="item-image" src="{{ item.image || '/assets/icons/dish-default.png' }}" mode="aspectFill" bindtap="onDishTap" data-dish="{{ item }}"></image>
+        
+        <view class="item-info">
+          <view class="item-name-row">
+            <text class="item-name text-ellipsis">{{ item.name }}</text>
+            <view wx:if="{{ editable }}" class="delete-btn" bindtap="onDeleteItem" data-id="{{ item.id }}">
+              <text class="delete-icon">🗑️</text>
+            </view>
+          </view>
+          
+          <view wx:if="{{ item.selected_options && item.selected_options.length > 0 }}" class="item-options">
+            <text class="option-text" wx:for="{{ item.selected_options }}" wx:for-item="opt" wx:key="name">{{ opt.name }}{{ opt.price_adjustment > 0 ? '(+' + opt.price_adjustment + ')' : '' }}</text>
+          </view>
+          
+          <view class="item-bottom">
+            <text class="item-price">¥{{ item.price }}</text>
+            <view class="quantity-control">
+              <view class="btn-minus" bindtap="onQuantityChange" data-id="{{ item.id }}" data-type="decrease">-</view>
+              <input class="quantity-input" type="number" value="{{ item.quantity }}" bindblur="onQuantityInput" data-id="{{ item.id }}"></input>
+              <view class="btn-plus" bindtap="onQuantityChange" data-id="{{ item.id }}" data-type="increase">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部结算栏 -->
+    <view class="cart-footer">
+      <view class="footer-left">
+        <view class="checkbox {{ checkedAll ? 'checked' : '' }}" bindtap="onCheckAll">
+          <text wx:if="{{ checkedAll }}" class="check-icon">✓</text>
+        </view>
+        <text class="select-all-text">全选</text>
+        <view wx:if="{{ editable }}" class="clear-btn" bindtap="onClearCart">
+          <text>清空</text>
+        </view>
+      </view>
+      
+      <view class="footer-right">
+        <view class="total-row">
+          <text class="total-label">合计：</text>
+          <text class="total-price">¥{{ totalPrice.toFixed(2) }}</text>
+        </view>
+        <button class="btn-checkout {{ totalCount > 0 ? '' : 'btn-disabled' }}" bindtap="onGoCheckout">
+          去结算({{ totalCount }})
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,149 @@
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="location" bindtap="onLocationTap">
+      <text class="icon">📍</text>
+      <text class="address text-ellipsis">{{ address }}</text>
+      <text class="arrow">▼</text>
+    </view>
+    <view class="search-box" bindtap="onSearch">
+      <text class="icon">🔍</text>
+      <text class="placeholder">搜索商家、菜品</text>
+    </view>
+    <view class="actions">
+      <view class="action-item" bindtap="onScanQRCode">
+        <text class="icon">📷</text>
+      </view>
+      <view class="action-item" bindtap="onNotificationTap">
+        <text class="icon">🔔</text>
+        <view wx:if="{{ hasNotification }}" class="badge"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500">
+      <swiper-item wx:for="{{ banners }}" wx:key="id">
+        <image class="banner-image" src="{{ item.image }}" mode="aspectFill" bindtap="onBannerTap" data-banner="{{ item }}"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-section">
+    <view class="category-list">
+      <view class="category-item" wx:for="{{ categories }}" wx:key="id" bindtap="onCategoryTap" data-category="{{ item }}">
+        <view class="category-icon" style="background-color: {{ item.color }}20; color: {{ item.color }}">
+          <text class="icon">{{ item.icon }}</text>
+        </view>
+        <text class="category-name">{{ item.name }}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{ loading }}" class="loading-state">
+    <view class="loading-content">
+      <text class="loading-icon">🔄</text>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+
+  <view wx:if="{{ !loading }}" class="content">
+    <!-- 热门商家 -->
+    <view wx:if="{{ hotRestaurants.length > 0 }}" class="section">
+      <view class="section-header">
+        <text class="section-title">附近商家</text>
+        <text class="section-more" bindtap="goToRestaurantList">查看全部 ></text>
+      </view>
+      <view class="restaurant-list">
+        <view class="restaurant-card" wx:for="{{ hotRestaurants }}" wx:key="id" bindtap="onRestaurantTap" data-restaurant="{{ item }}">
+          <image class="restaurant-logo" src="{{ item.logo || '/assets/icons/restaurant-default.png' }}" mode="aspectFill"></image>
+          <view class="restaurant-info">
+            <view class="restaurant-name-row">
+              <text class="restaurant-name">{{ item.name }}</text>
+              <view wx:if="{{ item.is_featured }}" class="tag tag-primary">推荐</view>
+            </view>
+            <view class="restaurant-meta">
+              <text class="rating">⭐ {{ item.rating || '4.5' }}</text>
+              <text class="sales">月售{{ item.sales_count || 0 }}单</text>
+            </view>
+            <view class="restaurant-delivery">
+              <text class="fee">配送费 ¥{{ item.delivery_fee || 0 }}</text>
+              <text class="min-order">起送 ¥{{ item.min_order_amount || 0 }}</text>
+              <text class="distance">{{ item.distance || '未知' }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 个性化推荐 -->
+    <view wx:if="{{ personalizedDishes.length > 0 }}" class="section">
+      <view class="section-header">
+        <text class="section-title">为你推荐</text>
+        <text class="section-desc">基于您的口味偏好</text>
+      </view>
+      <view class="dish-grid">
+        <view class="dish-card" wx:for="{{ personalizedDishes }}" wx:key="dish.id" bindtap="onDishTap" data-dish="{{ item.dish }}">
+          <image class="dish-image" src="{{ item.dish.image || '/assets/icons/dish-default.png' }}" mode="aspectFill"></image>
+          <view class="dish-info">
+            <text class="dish-name text-ellipsis">{{ item.dish.name }}</text>
+            <view class="dish-price-row">
+              <text class="dish-price">¥{{ item.dish.current_price || item.dish.price }}</text>
+              <text class="dish-score" wx:if="{{ item.score > 0 }}">推荐度 {{ item.score }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门菜品 -->
+    <view wx:if="{{ hotDishes.length > 0 }}" class="section">
+      <view class="section-header">
+        <text class="section-title">🔥 人气推荐</text>
+        <text class="section-more" bindtap="goToHotDishes">更多 ></text>
+      </view>
+      <scroll-view class="hot-dish-scroll" scroll-x="true">
+        <view class="hot-dish-list">
+          <view class="hot-dish-card" wx:for="{{ hotDishes }}" wx:key="id" bindtap="onDishTap" data-dish="{{ item }}">
+            <image class="hot-dish-image" src="{{ item.image || '/assets/icons/dish-default.png' }}" mode="aspectFill"></image>
+            <view class="hot-dish-info">
+              <text class="hot-dish-name text-ellipsis">{{ item.name }}</text>
+              <text class="hot-dish-restaurant text-ellipsis">{{ item.restaurant_name }}</text>
+              <view class="hot-dish-price-row">
+                <text class="hot-dish-price">¥{{ item.price }}</text>
+                <text class="hot-dish-sales">月售{{ item.sales_count }}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 新品上市 -->
+    <view wx:if="{{ newDishes.length > 0 }}" class="section">
+      <view class="section-header">
+        <text class="section-title">✨ 新品上市</text>
+      </view>
+      <view class="new-dish-list">
+        <view class="new-dish-card" wx:for="{{ newDishes }}" wx:key="id" bindtap="onDishTap" data-dish="{{ item }}">
+          <view class="new-badge">NEW</view>
+          <image class="new-dish-image" src="{{ item.image || '/assets/icons/dish-default.png' }}" mode="aspectFill"></image>
+          <view class="new-dish-info">
+            <text class="new-dish-name">{{ item.name }}</text>
+            <text class="new-dish-price">¥{{ item.current_price || item.price }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{ !loading && hotRestaurants.length === 0 && hotDishes.length === 0 }}" class="empty-state">
+    <image class="empty-image" src="/assets/images/empty-food.png" mode="aspectFit"></image>
+    <text class="empty-text">附近暂无商家</text>
+    <text class="empty-desc">试试搜索其他关键词</text>
+  </view>
+</view>

@@ -1,0 +1,85 @@
+<view class="page">
+  <!-- 标签页 -->
+  <view class="tabs">
+    <view wx:for="{{ tabs }}" wx:key="key" 
+          class="tab-item {{ activeTab === index ? 'active' : '' }}"
+          bindtap="onTabChange" data-index="{{ index }}">
+      <text class="tab-name">{{ item.name }}</text>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view class="order-list" scroll-y 
+               bindrefresherrefresh="onRefresh"
+               refresher-triggered="{{ refreshing }}"
+               bindscrolltolower="onLoadMore">
+    
+    <!-- 加载中 -->
+    <view wx:if="{{ loading && orders.length === 0 }}" class="loading-state">
+      <text class="loading-icon">🔄</text>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{ !loading && orders.length === 0 }}" class="empty-state">
+      <image class="empty-image" src="/assets/images/empty-order.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无订单</text>
+      <text class="empty-desc">快去下单吧</text>
+      <button class="btn btn-primary" bindtap="goToIndex">去逛逛</button>
+    </view>
+
+    <!-- 订单列表 -->
+    <view wx:for="{{ orders }}" wx:key="id" class="order-card" bindtap="onOrderTap" data-order="{{ item }}">
+      <!-- 订单头部 -->
+      <view class="order-header">
+        <view class="restaurant-info">
+          <image class="restaurant-logo" src="{{ item.restaurant.logo || '/assets/icons/restaurant-default.png' }}" mode="aspectFill"></image>
+          <text class="restaurant-name">{{ item.restaurant.name }}</text>
+          <text class="arrow">›</text>
+        </view>
+        <text class="order-status" style="color: {{ getStatusColor(item.status) }}">{{ item.status_display }}</text>
+      </view>
+
+      <!-- 订单商品 -->
+      <view class="order-items">
+        <view wx:for="{{ item.items }}" wx:for-item="orderItem" wx:key="id" class="order-item">
+          <image class="item-image" src="{{ orderItem.image || '/assets/icons/dish-default.png' }}" mode="aspectFill"></image>
+          <view class="item-info">
+            <text class="item-name text-ellipsis">{{ orderItem.dish_name }}</text>
+            <text class="item-quantity">x{{ orderItem.quantity }}</text>
+          </view>
+          <text class="item-price">¥{{ orderItem.unit_price }}</text>
+        </view>
+      </view>
+
+      <!-- 订单底部 -->
+      <view class="order-footer">
+        <text class="order-time">{{ item.created_at ? formatDate(item.created_at, 'MM-DD HH:mm') : '' }}</text>
+        <view class="order-total">
+          <text class="total-label">共{{ item.items.length }}件商品</text>
+          <text class="total-price">实付：<text class="price">¥{{ item.paid_amount }}</text></text>
+        </view>
+      </view>
+
+      <!-- 订单操作按钮 -->
+      <view class="order-actions" catchtap="">
+        <block wx:for="{{ getStatusActions(item) }}" wx:key="key">
+          <button class="action-btn {{ item.type === 'primary' ? 'btn-primary' : 'btn-outline' }}" 
+                  catchtap="onActionTap" data-action="{{ item.key }}" data-order="{{ item }}">
+            {{ item.label }}
+          </button>
+        </block>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{ loading && orders.length > 0 }}" class="load-more">
+      <text class="load-text">加载中...</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view wx:if="{{ !loading && !hasMore && orders.length > 0 }}" class="load-more">
+      <text class="load-text">没有更多了</text>
+    </view>
+  </scroll-view>
+</view>
