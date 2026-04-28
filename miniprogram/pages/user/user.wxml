@@ -1,0 +1,93 @@
+<view class="page">
+  <!-- 用户信息区 -->
+  <view class="user-header">
+    <!-- 背景装饰 -->
+    <view class="header-bg">
+      <image class="bg-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=warm%20orange%20gradient%20background&image_size=landscape_16_9" mode="aspectFill"></image>
+    </view>
+
+    <!-- 用户内容 -->
+    <view class="user-content" bindtap="onAvatarTap">
+      <view wx:if="{{ isLoggedIn }}" class="user-info">
+        <image class="avatar" src="{{ userInfo.avatar || '/assets/icons/avatar-default.png' }}" mode="aspectFill"></image>
+        <view class="info-text">
+          <text class="nickname">{{ userInfo.nickname || userInfo.phone }}</text>
+          <view class="member-badge" wx:if="{{ memberProfile }}">
+            <text class="level-name">{{ memberProfile.level?.name || '普通会员' }}</text>
+          </view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+
+      <view wx:else class="login-prompt" bindtap="onLoginTap">
+        <image class="avatar" src="/assets/icons/avatar-default.png" mode="aspectFill"></image>
+        <view class="login-text">
+          <text class="login-title">点击登录</text>
+          <text class="login-desc">登录享受更多权益</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 会员进度条 -->
+    <view wx:if="{{ isLoggedIn && memberProfile }}" class="member-progress">
+      <view class="progress-header">
+        <text class="progress-text">当前成长值：{{ memberProfile.total_points }}</text>
+        <text class="next-level-text">距离下一等级还需：{{ Math.max(0, 1000 - memberProfile.total_points % 1000) }}成长值</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{ getProgress(memberProfile) }}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view wx:if="{{ isLoggedIn }}" class="quick-actions">
+    <view class="action-item" bindtap="onRechargeTap">
+      <view class="action-icon">💰</view>
+      <text class="action-label">余额</text>
+      <text class="action-value">¥{{ balance?.balance || '0.00' }}</text>
+    </view>
+    <view class="action-item" bindtap="onPointsTap">
+      <view class="action-icon">⭐</view>
+      <text class="action-label">积分</text>
+      <text class="action-value">{{ formatNumber(memberProfile?.available_points || 0) }}</text>
+    </view>
+    <view class="action-item" bindtap="onCouponsTap">
+      <view class="action-icon">🎫</view>
+      <text class="action-label">优惠券</text>
+      <text class="action-value">{{ 0 }}张</text>
+    </view>
+  </view>
+
+  <!-- 订单入口 -->
+  <view class="order-section">
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <text class="section-more" bindtap="onMenuTap" data-item="{{ {key: 'orders'} }}">全部订单 ›</text>
+    </view>
+    <view class="order-tabs">
+      <view wx:for="{{ orderTabs }}" wx:key="key" class="order-tab" bindtap="onOrderTabTap" data-tab="{{ item }}">
+        <view class="tab-icon">{{ item.icon }}</view>
+        <text class="tab-name">{{ item.name }}</text>
+        <view wx:if="{{ item.count > 0 }}" class="tab-badge">{{ item.count }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view wx:for="{{ menuItems }}" wx:for-item="group" wx:key="index" class="menu-group">
+    <view wx:for="{{ group }}" wx:for-item="item" wx:key="key" 
+          class="menu-item" bindtap="onMenuTap" data-item="{{ item }}">
+      <view class="menu-icon">{{ item.icon }}</view>
+      <text class="menu-name">{{ item.name }}</text>
+      <view class="menu-right">
+        <text wx:if="{{ item.badge }}" class="menu-badge">{{ item.badge }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+</view>
