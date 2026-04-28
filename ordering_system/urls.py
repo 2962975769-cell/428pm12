@@ -22,6 +22,11 @@ from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 
+from utils.health_check import (
+    HealthCheckView, ReadinessCheckView, LivenessCheckView,
+    MetricsView, GrayReleaseConfigView, GrayUserManagementView, CanaryMetricsView
+)
+
 schema_view = get_schema_view(
     openapi.Info(
         title="在线点餐系统API",
@@ -48,7 +53,17 @@ urlpatterns = [
     path('api/v1/admin/', include('admin_panel.urls')),
     path('api/v1/notifications/', include('notification.urls')),
     
-    # API Documentation
+    path('health/', HealthCheckView.as_view(), name='health_check'),
+    path('health/ready/', ReadinessCheckView.as_view(), name='readiness_check'),
+    path('health/live/', LivenessCheckView.as_view(), name='liveness_check'),
+    
+    path('metrics/', MetricsView.as_view(), name='metrics'),
+    
+    path('api/v1/admin/gray/', GrayReleaseConfigView.as_view(), name='gray_config'),
+    path('api/v1/admin/gray/users/', GrayUserManagementView.as_view(), name='gray_users'),
+    path('api/v1/admin/gray/users/<int:user_id>/', GrayUserManagementView.as_view(), name='gray_user_detail'),
+    path('api/v1/admin/canary/metrics/', CanaryMetricsView.as_view(), name='canary_metrics'),
+    
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
 ]
